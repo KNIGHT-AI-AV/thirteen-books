@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirteen Books, One Business</title>
+<meta name="description" content="Rules from thirteen business books, grouped by the decision they serve and ordered by what to do first. Each rule is one sentence with a worked example.">
+<meta property="og:title" content="Thirteen Books, One Business">
+<meta property="og:description" content="Rules from thirteen business books, grouped by decision and ordered by what to do first — each with a worked example.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ground:#EDEEEC; --raise:#F7F8F6;
+    --ink:#15191A; --ink-2:#3D4644; --ink-3:#6B7472;
+    --rule:#D3D7D2; --rule-2:#E2E5E1;
+    --accent:#1F5F5B;
+    --signal:#B23A0C; --signal-soft:#F5E5DB;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#0F1213; --raise:#181C1D;
+      --ink:#E5E8E5; --ink-2:#B4BCB9; --ink-3:#7E8885;
+      --rule:#2A3132; --rule-2:#1F2526;
+      --accent:#63B3AA;
+      --signal:#E87A4A; --signal-soft:#2E1B12;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0F1213; --raise:#181C1D;
+    --ink:#E5E8E5; --ink-2:#B4BCB9; --ink-3:#7E8885;
+    --rule:#2A3132; --rule-2:#1F2526;
+    --accent:#63B3AA;
+    --signal:#E87A4A; --signal-soft:#2E1B12;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  body{
+    background:var(--ground);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;
+    font-size:18px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 26px 110px;}
+
+  .mast{padding:66px 0 32px;border-bottom:2px solid var(--ink);display:flex;flex-direction:column;gap:18px;}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);}
+  h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,7vw,74px);line-height:1;letter-spacing:-.015em;margin:0;text-wrap:balance;}
+  h1 em{font-style:italic;color:var(--accent);}
+  .standfirst{font-size:19.5px;line-height:1.5;color:var(--ink-2);max-width:64ch;margin:0;}
+
+  nav.toc{padding:26px 0;border-bottom:1px solid var(--rule);}
+  nav.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 26px;counter-reset:t;}
+  nav.toc li{counter-increment:t;}
+  nav.toc a{
+    display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-2);
+    padding:4px 0;border-bottom:1px solid transparent;
+  }
+  nav.toc a:hover{color:var(--accent);border-bottom-color:var(--rule);}
+  nav.toc a::before{content:counter(t);font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);}
+
+  .stage{padding:56px 0 12px;border-bottom:1px solid var(--rule);scroll-margin-top:20px;}
+  .stage-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:10px;}
+  .stage-n{font-family:"Instrument Serif",Georgia,serif;font-size:44px;line-height:.9;color:var(--accent);font-variant-numeric:tabular-nums;}
+  h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.04;letter-spacing:-.01em;margin:0;}
+  .when{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
+  .stage-intro{color:var(--ink-2);max-width:68ch;margin:0 0 26px;font-size:18px;}
+
+  .rule{padding:22px 0;border-top:1px solid var(--rule-2);}
+  .rule:first-of-type{border-top:none;}
+  .rule-text{font-size:19px;line-height:1.45;margin:0 0 10px;max-width:70ch;font-weight:500;}
+  .eg{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;background:var(--raise);border-left:2px solid var(--accent);padding:12px 16px;margin-top:8px;}
+  .eg-l{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-top:4px;}
+  .eg p{margin:0;font-size:17px;color:var(--ink-2);line-height:1.5;}
+  .src{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.04em;color:var(--ink-3);margin-top:9px;}
+
+  .conflict{padding:18px 0;border-top:1px solid var(--rule-2);}
+  .conflict:first-of-type{border-top:none;}
+  .vs{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--signal);margin-bottom:6px;}
+  .conflict p{margin:0 0 8px;max-width:70ch;}
+  .settle{background:var(--signal-soft);border-left:2px solid var(--signal);padding:11px 16px;margin-top:8px;}
+  .settle p{margin:0;font-size:17px;color:var(--ink-2);}
+
+  section.plain{padding:52px 0;border-bottom:1px solid var(--rule);scroll-margin-top:20px;}
+  section.plain h2{margin-bottom:14px;}
+  .lead{color:var(--ink-2);max-width:68ch;margin:0 0 24px;}
+
+  table.shelf{width:100%;border-collapse:collapse;font-size:16.5px;}
+  table.shelf th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:500;padding:0 14px 10px 0;border-bottom:1px solid var(--rule);}
+  table.shelf td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2);}
+  table.shelf td:first-child{color:var(--ink);font-weight:500;}
+  .scroller{overflow-x:auto;}
+
+  footer{padding:46px 0 0;color:var(--ink-3);font-size:15.5px;max-width:70ch;}
+  footer p{margin:0 0 11px;}
+  a{color:var(--accent);}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  @media (max-width:720px){
+    body{font-size:17px;}
+    .eg{grid-template-columns:1fr;gap:5px;}
+    .stage-n{font-size:34px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">13 books &middot; 882,323 words &middot; ordered by what to do first</div>
+    <h1>Thirteen Books,<br><em>One Business</em></h1>
+    <p class="standfirst">Thirteen business books, read in full and reorganised by the decision each rule serves rather than by which book it came from. Seven stages in the order you'd actually work through them. Every rule is one sentence with a worked example underneath.</p>
+    <p class="standfirst">Written for founders of small, self-funded companies — the situation most of these books are quoted at but few are actually written for.</p>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#s1">Decide who you sell to</a></li>
+      <li><a href="#s2">Find out if the problem is real</a></li>
+      <li><a href="#s3">Frame what you're selling</a></li>
+      <li><a href="#s4">Build the offer</a></li>
+      <li><a href="#s5">Sell it yourself</a></li>
+      <li><a href="#s6">Make it hard to copy</a></li>
+      <li><a href="#s7">Run it without dying</a></li>
+      <li><a href="#conflicts">Where the books disagree</a></li>
+      <li><a href="#gaps">What none of them cover</a></li>
+      <li><a href="#shelf">The thirteen books</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <div class="stage" id="s1">
+    <div class="stage-head"><span class="stage-n">1</span><h2>Decide who you sell to</h2><span class="when">Before anything else</span></div>
+    <p class="stage-intro">Five of the thirteen books give this instruction independently, in five unrelated vocabularies. It is the strongest signal in the entire set, and everything downstream depends on getting it right.</p>
+
+    <div class="rule">
+      <p class="rule-text">Pick one narrow group of buyers and drop the rest, because a narrow market usually produces more revenue than a broad one, not less.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Janna Systems was dismissed by a prospect as "a cheaper, crappier Siebel." They stopped selling enterprise CRM to everyone and sold only to investment banks. Revenue went from $2M to $70M in eighteen months, and they raised prices doing it.</p></div>
+      <div class="src">Obviously Awesome · Crossing the Chasm · Zero to One</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Choose that first group by how badly the problem hurts them, not by how many of them there are.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Documentum targeted regulatory affairs departments inside pharmaceutical companies — a tiny market, but one where a failed filing costs millions. That single niche took them past $100M.</p></div>
+      <div class="src">Crossing the Chasm</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">If you cannot write down a list of specific companies or people to contact, your segment is still too vague to act on.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>"Small businesses that need better software" is not a segment. "Independent dental practices in one metro area still booking by phone" is one — you can build that list this afternoon.</p></div>
+      <div class="src">The Mom Test · Obviously Awesome</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">When feedback from customers keeps contradicting itself, treat that as proof your segment is too broad rather than as a research problem.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Twenty conversations producing twenty different must-have features means you aren't having twenty conversations — you're having one conversation with twenty different customer types.</p></div>
+      <div class="src">The Mom Test</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Pick a first niche that opens a door into the next one, so each win makes the following sale easier.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Apple took graphics-arts departments first, then moved into marketing, then sales, then out to the agencies and publishers who exchanged files with them. Each group was already talking to the last.</p></div>
+      <div class="src">Crossing the Chasm · Obviously Awesome</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="stage" id="s2">
+    <div class="stage-head"><span class="stage-n">2</span><h2>Find out if the problem is real</h2><span class="when">Before building or changing anything</span></div>
+    <p class="stage-intro">If you already have a product, the question is not what to build — it is why what exists isn't selling. That is answered in conversations, not in code.</p>
+
+    <div class="rule">
+      <p class="rule-text">Ask about the person's life and past behaviour, never about your idea, because the moment they know what you want to hear they will start protecting your feelings.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Replace "would you use a tool that did this?" with "talk me through the last time you had to do that manually." The first invites a polite yes; the second produces facts.</p></div>
+      <div class="src">The Mom Test</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Treat anything about the future or in general terms as fiction, and anchor it to a specific event in the past instead.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>"I'd definitely pay for that" is the single most expensive sentence in business. The author's first startup believed it and lost about ten million dollars.</p></div>
+      <div class="src">The Mom Test</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">If they have not already tried to solve the problem themselves, they will not buy your solution either.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Someone who genuinely has the problem already has an ugly workaround — a spreadsheet, an assistant, a folder of scripts. If they haven't even searched for a fix, the pain isn't real.</p></div>
+      <div class="src">The Mom Test</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Ask what it currently costs them, because that gives you your price anchor before you ever name a number.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>If they pay an assistant $400 a month to do it by hand, you are in a $400 conversation. If they pay an agency $12,000, you are emphatically not.</p></div>
+      <div class="src">The Mom Test · Obviously Awesome</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Treat a lukewarm reaction as more informative than an enthusiastic one, since enthusiasm is cheap and indifference is honest.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>"That's neat, keep me posted" is a polite no. Recorded as interest, it becomes a zombie lead that consumes months.</p></div>
+      <div class="src">The Mom Test</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Understand every feature request but never simply build it, because the request hides the motive that actually matters.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>A large client asked for analytics, so the team built a full dashboard. What the client actually wanted was a branded PDF emailed every Friday to keep their own customers happy — an intern could have done it. Three months wasted.</p></div>
+      <div class="src">The Mom Test</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">End every conversation by asking who else you should speak to, because warm introductions compound and cold outreach does not.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>If someone won't make an introduction, that itself is data: either the meeting went worse than you thought, or they don't really care about the problem.</p></div>
+      <div class="src">The Mom Test · Founding Sales</div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="stage" id="s3">
+    <div class="stage-head"><span class="stage-n">3</span><h2>Frame what you're selling</h2><span class="when">Once you know the buyer</span></div>
+    <p class="stage-intro">Positioning is context, and context can be worth more than the product itself. This is the highest-leverage stage and the one most often skipped.</p>
+
+    <div class="rule">
+      <p class="rule-text">Choose deliberately which category customers should file you under, because the frame decides your competitors, your price and your buyer.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>The same batter is a cake, a muffin or a cake pop. Each is a different shelf, a different competitor set and a different price. One startup went from a losing "database" to a winning "data warehouse" without changing the code.</p></div>
+      <div class="src">Obviously Awesome</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Work out what customers would genuinely do if you did not exist, because that is the yardstick they measure "better" against.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>In business software the real alternative is usually a spreadsheet, a manual process, or a person doing it by hand — not the competitor you worry about, whom your customer has often never heard of.</p></div>
+      <div class="src">Obviously Awesome</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Aim to dominate a slice of a category people already understand, rather than trying to invent a new category or beat the leader head-on.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Beating the category leader outright is trying to out-cola Coke. Inventing a category means teaching the whole market that it should exist — which needs money and years most companies don't have.</p></div>
+      <div class="src">Obviously Awesome</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Prove your value with facts a customer can check, because your own opinion of your product carries no weight at all.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>"Our interface is beautifully designed" persuades nobody. "Cuts a four-hour weekly report to nine minutes, here are three customers who'll confirm it" is unarguable.</p></div>
+      <div class="src">Obviously Awesome · Crossing the Chasm</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Never write a traditional positioning statement, because filling in a template assumes you already know the answers you're trying to find.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Dunford's own attempt at IBM produced "for people who want a non-mainframe database, our non-mainframe database is a non-mainframe database." She filed it and never looked at it again.</p></div>
+      <div class="src">Obviously Awesome</div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="stage" id="s4">
+    <div class="stage-head"><span class="stage-n">4</span><h2>Build the offer</h2><span class="when">Once the frame is set</span></div>
+    <p class="stage-intro">An offer is not a price list. Constructed properly it becomes impossible to compare against anything else, which is how you stop competing on price.</p>
+
+    <div class="rule">
+      <p class="rule-text">Compete on speed to result and on how little effort you demand, because every rival is already promising the same outcome.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Meditation and Xanax promise identical outcomes; one is a multi-billion-dollar category because it works in fifteen minutes and requires swallowing. Supplements outsell gyms roughly two to one for the same reason.</p></div>
+      <div class="src">$100M Offers</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">List every obstacle between the customer and their goal, then make sure the offer removes all of them rather than most.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>A single unsolved item is routinely the reason someone doesn't buy. If onboarding requires the customer to edit a config file, that one step can kill an otherwise perfect fit.</p></div>
+      <div class="src">$100M Offers</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Favour things that cost you once to build but can be delivered to everyone, and cut anything expensive to deliver that customers don't value highly.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Hormozi spent 100 hours building a meal-plan generator, then sold personalised plans that took 15 minutes each. That single asset has since been used by thousands of gyms.</p></div>
+      <div class="src">$100M Offers</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Engineer one visible win in the first few minutes, because customers buy the long-term promise but stay for early proof.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>His gym clients bought a large annual revenue increase, but he made sure they closed their first $2,000 sale within seven days. That early win is what kept them following the system.</p></div>
+      <div class="src">$100M Offers</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Price against the value the customer receives, never against what it costs you to deliver.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>"Done for you" always commands more than "do it yourself," even when the underlying work is identical — because it removes effort and raises perceived likelihood of success.</p></div>
+      <div class="src">$100M Offers · Disciplined Entrepreneurship</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Hold back scarcity, urgency and guarantees until you know the offer is right, because pressure applied early only buys you customers who leave.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>A limited-time discount on an offer nobody wants produces a spike, then churn — and teaches you nothing about why they left.</p></div>
+      <div class="src">$100M Offers · The Mom Test</div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="stage" id="s5">
+    <div class="stage-head"><span class="stage-n">5</span><h2>Sell it yourself</h2><span class="when">Before hiring anyone to sell</span></div>
+    <p class="stage-intro">A salesperson takes a proven offer to a proven buyer, repeatably. Early on you have neither, so this stage cannot be delegated.</p>
+
+    <div class="rule">
+      <p class="rule-text">Do the selling personally until the process is boring, because a hired rep cannot discover your market for you.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Kazanjy sold TalentBin himself for over a year before hiring anyone, reaching a $6M run rate with a team of twenty only after the motion was repeatable.</p></div>
+      <div class="src">Founding Sales</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">End every sales meeting with a commitment of real time, reputation or money, since a compliment costs nothing and therefore proves nothing.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>A commitment is a booked next meeting with an agenda, an introduction to their boss, or a deposit. "Send me some info" is a polite exit.</p></div>
+      <div class="src">The Mom Test</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Disqualify poor-fit prospects aggressively, because they don't merely waste time — they hide the good opportunities underneath them.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>A bad-fit customer consumes disproportionate support, gets weak results, tells peers about it, and then churns anyway. You pay three times for one bad yes.</p></div>
+      <div class="src">Founding Sales</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Look for the customer who already has the problem, knows it, holds budget, and has built their own bad workaround — all four, not three.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>The workaround is the qualifier people skip. Someone who has duct-taped a solution together has proven the pain with their own time; someone who merely agrees it's annoying has proven nothing.</p></div>
+      <div class="src">The Mom Test · Founding Sales</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Respond to inbound interest immediately, because speed of response affects conversion more than almost anything else you can control.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>An inbound lead is someone raising their hand at a specific moment. An hour later they are back in their day and the moment has gone.</p></div>
+      <div class="src">Founding Sales</div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="stage" id="s6">
+    <div class="stage-head"><span class="stage-n">6</span><h2>Make it hard to copy</h2><span class="when">Once something is selling</span></div>
+    <p class="stage-intro">An advantage anyone can replicate is a head start, not a business. This is where you decide whether what's working can keep working.</p>
+
+    <div class="rule">
+      <p class="rule-text">Make sure every advantage has a barrier attached, or competitors will simply copy it and compete the margin away.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Being first, working harder, or having a nicer interface are all benefits with no barrier. Owning the only dataset of its kind is a benefit with one.</p></div>
+      <div class="src">7 Powers</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Build the thing a bigger competitor could copy but won't, because copying it would damage the business they already have.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Fidelity watched Vanguard's index funds grow for a decade without responding — copying would have cannibalised their profitable active-management business. Any product that removes a revenue stream the incumbent depends on is protected the same way: a subscription business struggles to answer a one-time purchase, and a cloud business struggles to answer something that runs locally.</p></div>
+      <div class="src">7 Powers</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Aim to be dramatically better at one specific thing rather than slightly better at many, because small improvements read as no improvement.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>A 20% gain gets lost in switching costs and buyer scepticism. PayPal beat mailing a cheque by roughly 10x and needed no persuasion at all.</p></div>
+      <div class="src">Zero to One</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Write down the actual problem before writing the plan, because most documents called strategy are just goals with adjectives.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>"Reach $50k monthly revenue" is a goal. "Our signup flow lists thirty integrations and only one works, so nobody can finish setup" is a diagnosis — and it tells you exactly what to do.</p></div>
+      <div class="src">Good Strategy/Bad Strategy</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Check your own plans for the four symptoms of bad strategy: buzzwords, dodging the real challenge, goals dressed as plans, and objectives nobody can act on.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Rumelt's example is a bank whose strategy was "customer-centric intermediation" — which, unwrapped, says only "we are a bank."</p></div>
+      <div class="src">Good Strategy/Bad Strategy</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Set a next objective close enough that it can actually be reached, because a distant goal produces no action at all.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>"Ten paying customers in one named segment by the end of the month" generates work. "Become the leading platform in our space" generates meetings.</p></div>
+      <div class="src">Good Strategy/Bad Strategy · Zero to One</div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="stage" id="s7">
+    <div class="stage-head"><span class="stage-n">7</span><h2>Run it without dying</h2><span class="when">Continuously</span></div>
+    <p class="stage-intro">The two books that don't fit the startup template are the two that matter when things go wrong — and they are the corrective to everything above.</p>
+
+    <div class="rule">
+      <p class="rule-text">Recognise whether you are in wartime or peacetime, because the same company is run in two incompatible ways depending on whether survival is in question.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Peacetime broadens the market and tolerates creative deviation. Wartime has one objective and no deviation, and the decision is the founder's alone. Running a company in the wrong mode for its situation is a common and expensive error.</p></div>
+      <div class="src">The Hard Thing About Hard Things</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Expect no single decisive fix, because hard problems are solved by many ordinary correct moves rather than one clever one.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Horowitz calls them lead bullets, not silver ones. There is usually no trick available — only out-executing, repeatedly, on the unglamorous thing.</p></div>
+      <div class="src">The Hard Thing About Hard Things</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Never let one dependency be able to take down several products at once, because you cannot execute any plan from a position you've been removed from.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>A single lapsed cloud billing account, an expired certificate, or one payment processor suspending you can take every product offline simultaneously. That is a survival problem, not a strategy problem, and it outranks everything above.</p></div>
+      <div class="src">The Psychology of Money</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Prefer a plan you will actually stick to over the theoretically optimal one you'll abandon under pressure.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Housel's phrasing is that reasonable beats rational. A sustainable pace on one product beats an optimal roadmap across four that you abandon in week three.</p></div>
+      <div class="src">The Psychology of Money</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Accept that a small number of decisions will produce most of your results, so judge yourself on the portfolio rather than on any single outcome.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Most of what you ship will do nothing. That is the normal shape of the distribution, not evidence that you are doing it wrong.</p></div>
+      <div class="src">The Psychology of Money</div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Keep using AI on real work to find where it is unexpectedly strong or weak, because that boundary is invisible and cannot be reasoned about from outside.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>Mollick calls it the Jagged Frontier — a model will write a flawless sonnet and fail at a fifty-word poem. Which side of the wall your task sits on is found by experiment, not by reasoning.</p></div>
+      <div class="src">Co-Intelligence</div>
+    </div>
+  </div>
+
+  <!-- conflicts -->
+  <section class="plain" id="conflicts">
+    <h2>Where the books disagree</h2>
+    <p class="lead">These are direct contradictions, not differences of emphasis — the part a stack of individual book summaries hides. Each is settled below for a small, self-funded company. A funded company optimising for growth would reasonably answer several of them the other way.</p>
+
+    <div class="conflict">
+      <div class="vs">Fitzpatrick versus Ries</div>
+      <p>Ries says build a minimum version and learn from what happens. Fitzpatrick says building is the most expensive possible way to learn something a conversation gives you free.</p>
+      <div class="settle"><p><strong>Depends where you are.</strong> Pre-product, Ries wins — you need something real in front of people. Post-product with a selling problem, Fitzpatrick wins: more building cannot tell you why what exists isn't selling.</p></div>
+    </div>
+
+    <div class="conflict">
+      <div class="vs">Thiel versus Dunford and Moore</div>
+      <p>Thiel says avoid competition entirely and build something with no category. Dunford says category creation is the hardest possible route and needs deep pockets; Moore says buyers must know what shelf you're on.</p>
+      <div class="settle"><p><strong>Dunford and Moore, for most companies.</strong> Thiel writes from a funder's seat, and his advice is survivorship-biased toward the few who could afford years of category creation. A self-funded company that refuses to be categorised simply doesn't get bought.</p></div>
+    </div>
+
+    <div class="conflict">
+      <div class="vs">Hormozi versus Fitzpatrick</div>
+      <p>Hormozi builds urgency, scarcity and bonuses to maximise conversion. Fitzpatrick strips all pressure out because pressure manufactures false positives.</p>
+      <div class="settle"><p><strong>Fitzpatrick first, then Hormozi.</strong> They govern different phases. Applying the levers before the offer is validated buys churn, and a pressured close teaches you nothing about why they left.</p></div>
+    </div>
+
+    <div class="conflict">
+      <div class="vs">Horowitz versus the other twelve</div>
+      <p>Twelve books sell frameworks. Horowitz says the hard part has no formula, only the ability to choose well when every option is bad.</p>
+      <div class="settle"><p><strong>Keep him as the corrective.</strong> He is what stops a shelf of frameworks becoming a sophisticated way to avoid deciding.</p></div>
+    </div>
+
+    <div class="conflict">
+      <div class="vs">Housel versus the startup canon</div>
+      <p>Every startup book argues for total concentration on one bet. Housel argues for margin of safety and room to be wrong.</p>
+      <div class="settle"><p><strong>Both, applied to different things.</strong> Concentrate your attention on one beachhead; never concentrate your survival on it. Focus the strategy, spread the dependencies.</p></div>
+    </div>
+  </section>
+
+  <!-- gaps -->
+  <section class="plain" id="gaps">
+    <h2>What none of them cover</h2>
+    <p class="lead">Twelve of the thirteen were written before large language models existed as products. Four gaps matter for anyone building or selling AI software today.</p>
+
+    <div class="rule">
+      <p class="rule-text">Every software argument in these books assumes serving one more customer is free, which is untrue for anything running inference.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>The standard advice to stack more into the offer becomes risky when each added item carries a recurring compute cost. Gross margin moves with usage in a way none of these books model.</p></div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Counter-positioning assumes the incumbent is held back by their own business model, which is much weaker protection against a platform that can bundle your feature for free.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>A large platform can absorb a feature into its base subscription at no cost to itself, because it deepens the product it already sells. Barriers that survive this: local execution, data residency, deep workflow specificity. Barriers that don't: a clever prompt or a thin wrapper.</p></div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Reference-driven adoption assumes a category that holds still long enough for references to accumulate.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>When a category is redefined every few months, last quarter's reference customer is already stale. The instruction to dominate one narrow segment survives; the comfortable timeline does not.</p></div>
+    </div>
+
+    <div class="rule">
+      <p class="rule-text">Only one of the thirteen has ever met a large language model, and it is about using AI rather than selling it.</p>
+      <div class="eg"><div class="eg-l">Example</div><p>There is no book on this shelf about pricing inference, about competing with your own supplier, or about selling into a market that doesn't yet know what to call you.</p></div>
+    </div>
+  </section>
+
+  <!-- shelf -->
+  <section class="plain" id="shelf">
+    <h2>The thirteen books</h2>
+    <p class="lead">Read in full — 882,323 words — rather than summarised from secondary sources.</p>
+    <div class="scroller">
+      <table class="shelf">
+        <thead><tr><th>Title</th><th>Author</th><th>What it's for</th></tr></thead>
+        <tbody>
+          <tr><td>The Mom Test</td><td>Rob Fitzpatrick</td><td>Customer conversations that aren't lies</td></tr>
+          <tr><td>Obviously Awesome</td><td>April Dunford</td><td>Positioning — the highest-leverage read here</td></tr>
+          <tr><td>$100M Offers</td><td>Alex Hormozi</td><td>Offer construction and pricing</td></tr>
+          <tr><td>Crossing the Chasm</td><td>Geoffrey Moore</td><td>Getting from enthusiasts to real buyers</td></tr>
+          <tr><td>Good Strategy/Bad Strategy</td><td>Richard Rumelt</td><td>Telling strategy from a wish list</td></tr>
+          <tr><td>7 Powers</td><td>Hamilton Helmer</td><td>Which advantages actually last</td></tr>
+          <tr><td>Zero to One</td><td>Peter Thiel</td><td>Monopoly, 10x, the seven questions</td></tr>
+          <tr><td>The Lean Startup</td><td>Eric Ries</td><td>Learning loops — contested above</td></tr>
+          <tr><td>The Hard Thing About Hard Things</td><td>Ben Horowitz</td><td>Deciding when every option is bad</td></tr>
+          <tr><td>Founding Sales</td><td>Peter Kazanjy</td><td>Founder-led selling before you hire reps</td></tr>
+          <tr><td>Disciplined Entrepreneurship</td><td>Bill Aulet</td><td>24 steps; beachhead and persona work</td></tr>
+          <tr><td>Co-Intelligence</td><td>Ethan Mollick</td><td>The only post-LLM book here</td></tr>
+          <tr><td>The Psychology of Money</td><td>Morgan Housel</td><td>Survival and margin of error</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Rules are restated in my own words and grouped by the decision they serve rather than by the book they came from; source books are named under each. Named companies and figures are the authors' own published case studies.</p>
+    <p>This is a reading synthesis, not a substitute for the books. Where five of them converge on one instruction — start narrow — that is noted as the strongest signal in the set. Where they contradict each other, the conflict is stated plainly rather than smoothed over.</p>
+  </footer>
+
+</div>
+</body>
+</html>
